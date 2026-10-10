@@ -5,8 +5,9 @@ brew "go"
 brew "rustup"
 brew "pulumi"
 
-tap "hashicorp/tap"
-brew "hashicorp/tap terraform"
+#tap "hashicorp/tap"
+#brew trust "hashicorp/tap"
+#brew "hashicorp/tap/terraform"
 
 cask "ghostty"
 cask "spotify"
