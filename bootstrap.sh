@@ -1,36 +1,68 @@
 #!/usr/bin/env bash
-
-sed -n 1,15p bootstrap.sh
-
 set -euo pipefail
 
 REPO_DIR="$(cd "$(dirname "$0")" && pwd)"
 
+# --- Xcode Command Line Tools ---
+if ! xcode-select -p >/dev/null 2>&1; then
+  xcode-select --install
+  echo "Finish installing Command Line Tools, then re-run bootstrap."
+  exit 1
+fi
+
+# --- Homebrew ---
 if ! command -v brew >/dev/null 2>&1; then
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 fi
 
-eval "$(/opt/homebrew/bin/brew shellenv)"
+if [ -x /opt/homebrew/bin/brew ]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"   # Apple Silicon
+else
+  eval "$(/usr/local/bin/brew shellenv)"      # Intel
+fi
 
 brew bundle --file="$REPO_DIR/Brewfile"
 
+# --- Rust toolchain ---
 export PATH="$(brew --prefix rustup)/bin:$PATH"
-if ! rustup show active-toolchain > /dev/null 2>&1; then
+if ! rustup show active-toolchain >/dev/null 2>&1; then
   rustup default stable
 fi
 
-if ! command -v rustc >/dev/null 2>&1; then
-  rustup default stable
-fi
-
+# --- Neovim config (HTTPS so it works before SSH keys exist) ---
 if [ ! -d "$HOME/.config/nvim" ]; then
-  git clone git@github.com:joshroepke/kickstart.nvim.git "$HOME/.config/nvim"
+  git clone https://github.com/joshroepke/kickstart.nvim.git "$HOME/.config/nvim"
 fi
 
-cd "$REPO_DIR"
-stow --target="$HOME" ghostty zsh git claude
+# --- Oh My Zsh (KEEP_ZSHRC: .zshrc is managed by stow) ---
+if [ ! -d "$HOME/.oh-my-zsh" ]; then
+  RUNZSH=no CHSH=no KEEP_ZSHRC=yes \
+    sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
+fi
 
-defaults write com.apple.dock automide -bool true
+# --- Back up real files that would block stow ---
+for f in .zshrc .gitconfig; do
+  if [ -e "$HOME/$f" ] && [ ! -L "$HOME/$f" ]; then
+    echo "Backing up ~/$f to ~/$f.bak"
+    mv "$HOME/$f" "$HOME/$f.bak"
+  fi
+done
+
+# --- Symlink dotfiles (skips packages that don't exist yet) ---
+cd "$REPO_DIR"
+packages=()
+for p in ghostty zsh git claude; do
+  if [ -d "$p" ]; then
+    packages+=("$p")
+  else
+    echo "Skipping stow package '$p' (not found)"
+  fi
+done
+stow --target="$HOME" "${packages[@]}"
+
+# --- macOS defaults ---
+defaults write com.apple.dock autohide -bool true
 defaults write NSGlobalDomain KeyRepeat -int 2
 killall Dock || true
- 
+
+echo "Done. Open a new terminal (or run: exec zsh)."
