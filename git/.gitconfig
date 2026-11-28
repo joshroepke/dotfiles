@@ -1,4 +1,4 @@
+[include]
+    path = ~/.gitconfig.local
 [url "git@github.com:"]
-    insteadOf = https://github.com/
-[user]
-	email = roepkejh@gmail.com
+    pushInsteadOf = https://github.com/
