@@ -68,6 +68,9 @@ for p in ghostty zsh git claude; do
 done
 stow --target="$HOME" "${packages[@]}"
 
+# --- Workspace for other repos ---
+mkdir -p "$HOME/repos"
+
 # --- macOS defaults ---
 defaults write com.apple.dock autohide -bool true
 defaults write NSGlobalDomain KeyRepeat -int 2
