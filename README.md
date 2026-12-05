@@ -59,3 +59,20 @@ Never commit credentials, tokens, `~/.aws/credentials`, or `~/.kube/config`.
 - `aws configure sso` (or `aws configure`)
 - Add SSH keys to GitHub if you want to push over SSH
 - Open `nvim` once and let the plugins and parsers install
+- Configure Opencode
+
+### Configure Opencode
+
+Download of models takes time. Move out to manual step.
+
+```bash
+ollama serve &
+ollama pull qwen2.5-coder:7b
+cat > /tmp/Modelfile <<'EOF'
+FROM qwen2.5-coder:7b
+PARAMETER num_ctx 16384
+EOF
+ollama create quen2.5-coder-16k -f /tmp/Modelfile
+
+```
+

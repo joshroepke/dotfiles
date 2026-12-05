@@ -19,9 +19,11 @@ tap "hashicorp/tap"
 brew "hashicorp/tap/terraform", trusted: true
 brew "fzf"
 brew "zoxide"
+brew "ollama"
+brew "sst/tap/opencode", trusted: true
 
 cask "ghostty"
-cask "spotify"
+#cask "spotify"
 cask "obsidian"
 cask "claude-code"
 
