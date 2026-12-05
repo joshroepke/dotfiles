@@ -23,6 +23,7 @@ fi
 
 brew bundle --file="$REPO_DIR/Brewfile"
 
+
 # --- Rust toolchain ---
 export PATH="$(brew --prefix rustup)/bin:$PATH"
 if ! rustup show active-toolchain >/dev/null 2>&1; then
@@ -59,7 +60,7 @@ done
 # --- Symlink dotfiles (skips packages that don't exist yet) ---
 cd "$REPO_DIR"
 packages=()
-for p in ghostty zsh git claude; do
+for p in ghostty zsh git claude opencode; do
   if [ -d "$p" ]; then
     packages+=("$p")
   else
