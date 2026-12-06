@@ -2,3 +2,6 @@
     path = ~/.gitconfig.local
 [url "git@github.com:"]
     pushInsteadOf = https://github.com/
+[user]
+	name = Josh Roepke
+	email = 18141726+joshroepke@users.noreply.github.com
