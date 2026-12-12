@@ -5,14 +5,13 @@
 
   "provider": {
     "ollama": {
-      "npm": "ai-sdk/openai-compatible",
+      "npm": "@ai-sdk/openai-compatible",
       "name": "Ollama (local)",
-      "options": { "baseURL": "http://localhost;11434/v1"},
+      "options": { "baseURL": "http://localhost:11434/v1"},
       "models": {
-        "qwen2.5-coder-16k": {"name": "Qwen 2.5 Coder 16k",
-        "qwent.5-coder:7b": {"name": "Owen 2.5 Coder 7B"}
-        }
-      }
-    }
-  }
-}
+        "qwen2.5-coder-16k": {"name": "Qwen 2.5 Coder 16k"},
+        "qwen2.5-coder:7b": {"name": "Qwen 2.5 Coder 7B"}
+       }
+     }
+   }
+ }
