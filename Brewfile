@@ -22,6 +22,8 @@ brew "zoxide"
 brew "ollama"
 brew "sst/tap/opencode", trusted: true
 brew "slack"
+brew "lazygit"
+
 cask "ghostty"
 #cask "spotify"
 cask "obsidian"
