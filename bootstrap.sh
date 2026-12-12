@@ -41,7 +41,7 @@ if [ ! -d "$HOME/.oh-my-zsh" ]; then
     sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended
 fi
 
-# Third-party Oh My Zsh plugins
+# --- Third-party Oh My Zsh plugins ---
 ZSH_CUSTOM="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom/}"
 for repo in zsh-users/zsh-autosuggestions zsh-users/zsh-syntax-highlighting; do
   dest="$ZSH_CUSTOM/plugins/$(basename "$repo")"
